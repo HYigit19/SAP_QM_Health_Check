@@ -51,7 +51,7 @@ Einrichten:
    - **Im SAP GUI:** Transaktion `ZQM_CHECK` starten. Die Seite erscheint im SAP-GUI-Fenster, ohne weitere Anmeldung.
    - **Im Browser:** `http(s)://<SAP-Host>:<Port>/sap/bc/zqm_check/?sap-client=<Mandant>` öffnen und mit SAP-Benutzer und Kennwort anmelden.
 
-**Stand:** Diese eigenständige Fassung ist im Testsystem (S4H, Mandant 500) noch nicht eingespielt. Dort läuft QM Health Check weiter in der früheren Fassung als Teil des Dashboards-Dienstes `/sap/bc/zqm_dash`; mit ihr wurden alle 15 Prüfungen gegen unabhängige SQL-Abfragen verglichen. Die eigenständige Fassung hier ist gegen Beispieldaten getestet (`web/werkzeuge/demo-server.mjs`) und mit abaplint geprüft.
+**Stand:** Am 30.12.2026 im Testsystem (S4H, Mandant 500) eingespielt und über die Transaktion `ZQM_CHECK` im SAP GUI getestet: Alle 15 Prüfungen laufen über den eigenen Dienst `/sap/bc/zqm_check` und liefern dieselben Trefferzahlen wie in der früheren Fassung, die gegen unabhängige SQL-Abfragen verglichen wurde. Detailtabelle und die Übergabe „In QM Dashboards öffnen“ funktionieren. Nicht getestet: die Anmeldung im Browser mit Kennwort, das Speichern als CSV im SAP-GUI-Fenster und Benutzer mit weniger Berechtigungen.
 
 Sicherheit: Der Dienst liest nur. Er lässt nur die Tabellen zu, die diese Anwendung auswertet (QMAT, MAPL, TQ32, PLKO, PLPO, PLMK, QPMK, QINF, QALS, JEST, MARD, QMEL, QMSM, QMFE, TQ80), prüft je Tabelle die Anzeigeberechtigung (wie SE16), prüft jeden Tabellen- und Feldnamen gegen das Dictionary und begrenzt das Ergebnis auf höchstens 5.000 Zeilen.
 

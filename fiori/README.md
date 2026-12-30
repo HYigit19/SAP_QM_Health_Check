@@ -11,10 +11,11 @@ Angelegt, als lokale Objekte:
 - Technischer Katalog `ZQM_CHECK_TC` mit der URL-App `InspectionLot-showHealthCheck`, Ziel `/sap/bc/zqm_check/`, Kachel „QM Health Check“ mit Untertitel „Schwachstellen in SAP QM finden“.
 - Business-Katalog `ZQM_CHECK_BC` mit dem Verweis auf diese Kachel.
 
+Der Dienst `/sap/bc/zqm_check` ist seit dem 30.12.2026 angelegt und aktiv; über die Transaktion ist die Anwendung getestet.
+
 Noch offen:
 
-- Der Dienst `/sap/bc/zqm_check` ist im Testsystem noch nicht angelegt. Bis dahin zeigt die Kachel ins Leere.
-- Die Rolle, über die Benutzer den Katalog sehen (PFCG). Dem Testbenutzer fehlt die Berechtigung für PFCG.
+- Die Rolle, über die Benutzer den Katalog sehen (PFCG). Dem Testbenutzer fehlt die Berechtigung für PFCG. Die Kachel selbst ist deshalb noch nicht im Launchpad geöffnet worden.
 
 ## 1. Technischer Katalog
 
